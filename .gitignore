@@ -11,3 +11,13 @@ artifacts/
 mlflow.db
 mlruns/
 mlartifacts/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+
+# Exported model
+*.pt2
