@@ -10,3 +10,4 @@ resource "aws_ecr_repository" "api" {
     scan_on_push = true
   }
 }
+
