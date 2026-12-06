@@ -14,3 +14,8 @@ mlartifacts/
 
 
 *.docx
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
