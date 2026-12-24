@@ -20,3 +20,25 @@ spec:
           env:
             - name: MODEL_URI
               value: /app/model
+          # --- Step 2: is it ready for users? ---
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          # --- Step 2: is it alive? ---
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
+          # --- Step 3: how much does it need? ---
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 1Gi

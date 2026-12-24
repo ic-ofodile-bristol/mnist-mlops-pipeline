@@ -38,4 +38,4 @@ Checkpointing, training reproducibility, unit testing, integration testing and m
 
 ---
 
-**Next:** Session 3 — MLflow Experiment Tracking and Model Registry.
+**Next:** Session 3 — MLflow Experiment Tracking and Model Registry. 

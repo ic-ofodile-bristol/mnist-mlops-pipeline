@@ -38,7 +38,7 @@ app = FastAPI(lifespan=lifespan)
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "model_loaded": "mnist_best_model"}
 
 @app.get("/ready")
 def ready():
