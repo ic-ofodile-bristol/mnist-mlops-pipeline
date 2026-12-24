@@ -4,6 +4,10 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+      id-token: write
+      contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -25,3 +29,26 @@ jobs:
         env:
           MODEL_URI: model
         run: pytest -q
+  
+  build-and-push:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::533200192296:role/github-actions-ecr-push
+          aws-region: eu-west-2
+          role-duration-seconds: 900
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push the image
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/mnist-api:${{ github.sha }}
+        run: |
+          docker build -t $IMAGE .
+          docker push $IMAGE
