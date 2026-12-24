@@ -14,3 +14,8 @@ variable "my_ip" {
 description = "Your public IP (curl -s https://checkip.amazonaws.com) — only this IP may call the API"
 type = string
 } 
+
+variable "github_repo" {
+description = "GitHub repo allowed to wear the role: owner@ownerID/repo@repoID (as in the OIDC sub claim)"
+type = string
+}
